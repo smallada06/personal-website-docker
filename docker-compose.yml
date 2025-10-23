@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  personal-website:
+    build: .
+    ports:
+      - "5002:5002"
+    volumes:
+      # Mount the database to persist data
+      - ./projects.db:/app/projects.db
+      # Mount static files for uploads
+      - ./static/images:/app/static/images
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped

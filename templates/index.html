@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+
+{% block title %}Sphoorthi Malladad - Information Systems Graduate Student{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="profile-section">
+                <img src="{{ url_for('static', filename='images/Headshot_iu.jpeg') }}" alt="Sphoorthi Malladad" class="profile-photo">
+            </div>
+            <div class="intro-content">
+                <h1>Hey, I'm Sphoorthi</h1>
+                <h2 class="subtitle">Masters in Information Systems student at Kelley School of Business</h2>
+                <p class="description">
+                    I'm a graduate student in Information Systems at Kelley School of Business - IUB, passionate about using technology to solve real-world problems and bridge the gap between business needs and smart, scalable solutions. My interests lie at the intersection of data, systems design, and technology strategy - especially excited by work that blends analytical thinking with real impact.
+                </p>
+                
+                <div class="skills-section">
+                    <h3>Core Competencies</h3>
+                    <div class="skills-grid">
+                        <span class="skill-item">Data Analytics</span>
+                        <span class="skill-item">Systems Design</span>
+                        <span class="skill-item">Python Development</span>
+                        <span class="skill-item">Database Management</span>
+                        <span class="skill-item">IoT Systems</span>
+                        <span class="skill-item">Business Strategy</span>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="{{ url_for('static', filename='Resume.pdf') }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View Resume</a>
+                    <a href="{{ url_for('projects') }}" class="btn btn-secondary">View Projects</a>
+                    <a href="{{ url_for('contact') }}" class="btn btn-outline">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Professional Highlights Section -->
+<section class="highlights-section">
+    <div class="container">
+        <h2 class="section-title">Professional Highlights</h2>
+        <div class="highlights-grid">
+            <div class="highlight-card">
+                <div class="highlight-icon">🎓</div>
+                <h3>Education</h3>
+                <p>Masters in Information Systems<br>Kelley School of Business - IUB</p>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-icon">🏆</div>
+                <h3>Achievement</h3>
+                <p>3rd Place in EY Case Competition<br>Digital Transformation Strategy</p>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-icon">🔧</div>
+                <h3>Technical Skills</h3>
+                <p>Python, Flask, SQL, IoT<br>Data Analytics & Visualization</p>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-icon">�</div>
+                <h3>Projects</h3>
+                <p>LoRaWAN IoT Systems<br>Database-driven Applications</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Professional Hero Section */
+.hero {
+    padding: 120px 0 80px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 1px solid #dee2e6;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.profile-section {
+    text-align: center;
+}
+
+.profile-photo {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #3B82F6;
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.profile-photo:hover {
+    transform: scale(1.02);
+}
+
+.intro-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1E1E1E;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: #3B82F6;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    line-height: 1.4;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: #4B5563;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+}
+
+.skills-section {
+    margin-bottom: 3rem;
+}
+
+.skills-section h3 {
+    font-size: 1.2rem;
+    color: #1E1E1E;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.skill-item {
+    background: white;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.skill-item:hover {
+    border-color: #3B82F6;
+    background: #eff6ff;
+    color: #3B82F6;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 0.875rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    min-width: 140px;
+}
+
+.btn-primary {
+    background-color: #3B82F6;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2563EB;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-secondary {
+    background-color: #6B7280;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #4B5563;
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #3B82F6;
+    border-color: #3B82F6;
+}
+
+.btn-outline:hover {
+    background-color: #3B82F6;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Professional Highlights Section */
+.highlights-section {
+    padding: 80px 0;
+    background: white;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1E1E1E;
+    margin-bottom: 3rem;
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.highlight-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.highlight-card:hover {
+    border-color: #3B82F6;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+    transform: translateY(-2px);
+}
+
+.highlight-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.highlight-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1E1E1E;
+    margin-bottom: 1rem;
+}
+
+.highlight-card p {
+    color: #6B7280;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero {
+        padding: 100px 0 60px 0;
+    }
+    
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .profile-photo {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .intro-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .cta-buttons {
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .highlights-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
