@@ -1,7 +1,6 @@
 """
 Test suite for the Flask personal website application
 """
-import pytest
 import sys
 import os
 
@@ -17,47 +16,51 @@ import sqlite3
 class TestFlaskApp:
     """Test cases for the Flask application routes and functionality"""
     
-    @pytest.fixture
-    def client(self):
-        """Create a test client for the Flask app"""
+    def setup_method(self):
+        """Set up test client for each test"""
         app.config['TESTING'] = True
         app.config['SECRET_KEY'] = 'test-secret-key'
-        with app.test_client() as client:
-            yield client
+        self.client = app.test_client()
+        self.ctx = app.app_context()
+        self.ctx.push()
     
-    def test_index_route(self, client):
+    def teardown_method(self):
+        """Clean up after each test"""
+        self.ctx.pop()
+    
+    def test_index_route(self):
         """Test the home page loads correctly"""
-        response = client.get('/')
+        response = self.client.get('/')
         assert response.status_code == 200
         assert b'html' in response.data.lower()
     
-    def test_about_route(self, client):
+    def test_about_route(self):
         """Test the about page loads correctly"""
-        response = client.get('/about')
+        response = self.client.get('/about')
         assert response.status_code == 200
         assert b'html' in response.data.lower()
     
-    def test_resume_route(self, client):
+    def test_resume_route(self):
         """Test the resume page loads correctly"""
-        response = client.get('/resume')
+        response = self.client.get('/resume')
         assert response.status_code == 200
         assert b'html' in response.data.lower()
     
-    def test_projects_route(self, client):
+    def test_projects_route(self):
         """Test the projects page loads correctly"""
-        response = client.get('/projects')
+        response = self.client.get('/projects')
         assert response.status_code == 200
         assert b'html' in response.data.lower()
     
-    def test_contact_route_get(self, client):
+    def test_contact_route_get(self):
         """Test the contact page loads correctly with GET request"""
-        response = client.get('/contact')
+        response = self.client.get('/contact')
         assert response.status_code == 200
         assert b'html' in response.data.lower()
     
-    def test_contact_route_post(self, client):
+    def test_contact_route_post(self):
         """Test the contact form submission"""
-        response = client.post('/contact', data={
+        response = self.client.post('/contact', data={
             'name': 'Test User',
             'email': 'test@example.com',
             'subject': 'Test Subject',
@@ -66,15 +69,15 @@ class TestFlaskApp:
         # Should redirect to thank you page
         assert response.status_code == 302 or response.status_code == 200
     
-    def test_add_project_route_get(self, client):
+    def test_add_project_route_get(self):
         """Test the add project page loads correctly"""
-        response = client.get('/add_project')
+        response = self.client.get('/add_project')
         assert response.status_code == 200
         assert b'html' in response.data.lower()
     
-    def test_thankyou_route(self, client):
+    def test_thankyou_route(self):
         """Test the thank you page loads correctly"""
-        response = client.get('/thankyou')
+        response = self.client.get('/thankyou')
         assert response.status_code == 200
         assert b'html' in response.data.lower()
     
